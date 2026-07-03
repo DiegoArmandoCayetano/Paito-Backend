@@ -31,4 +31,11 @@ public class SolicitudController {
 
     }
 
+    @PatchMapping("/{idSolicitud}/cancelar")
+    public ResponseEntity<Solicitud> cancelarSolicitud(@PathVariable Integer idSolicitud){
+        
+        Solicitud solicitudCancelada = solicitudService.cancelarSolicitud(idSolicitud);
+        return ResponseEntity.status(HttpStatus.OK).body(solicitudCancelada);
+    }
+
 }
