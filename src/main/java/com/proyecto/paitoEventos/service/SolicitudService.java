@@ -14,6 +14,7 @@ import java.time.LocalDate;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.config.RuntimeBeanNameReference;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -87,4 +88,31 @@ public class SolicitudService {
         solicitudExistente.setEstadoSolicitud(EstadoSolicitud.CANCELADA);
         return solicitudRepository.save(solicitudExistente);
     }
+
+    /**
+     * Tarea programada automáticamente que corre todos los días a la medianoche (00:00).
+     * Busca los eventos cuya fecha ya pasó y que estaban contratados, para cerrarlos oficialmente.
+     */
+    @Scheduled(cron = "0 0 0 * * *") // Se ejecuta: segundo 0, minuto 0, hora 0, todos los días
+    @Transactional
+    public void finalizarEventosVencidos() {
+        // 1. Obtener la fecha de corte (el día de hoy)
+        LocalDate hoy = LocalDate.now();
+
+        // 2. Traer de la base de datos todas las solicitudes que ya expiraron
+        // Nota: Pasamos la fecha de hoy para que busque cualquier fecha estrictamente anterior (ayer o hacia atrás)
+        var solicitudesVencidas = solicitudRepository.findByFechaEventoBefore(hoy);
+
+        // 3. Procesar y cambiar el estado en cadena
+        for (Solicitud solicitud : solicitudesVencidas) {
+            // Regla de negocio de seguridad: Solo finalizamos las que realmente estaban pactadas (CONTRATADA)
+            if (solicitud.getEstadoSolicitud() == EstadoSolicitud.ACEPTADA) {
+                solicitud.setEstadoSolicitud(EstadoSolicitud.FINALIZADA);
+                
+                // Al estar bajo @Transactional, JPA detectará el cambio de estado 
+                // y hará el UPDATE en la base de datos automáticamente al terminar el bucle.
+            }
+        }
+    }
+
 }
