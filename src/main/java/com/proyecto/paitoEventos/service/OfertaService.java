@@ -137,4 +137,26 @@ public class OfertaService {
         ofertaRetirada.setEstadoOferta(EstadoOferta.ANULADA); 
         return ofertaRepository.save(ofertaRetirada);
     }
+
+    // 1. Buscar una oferta por su ID único
+    public Oferta obtenerPorId(Integer idOferta) {
+        return ofertaRepository.findById(idOferta)
+                .orElseThrow(() -> new RuntimeException("La oferta con ID " + idOferta + " no existe."));
+    }
+
+    // 2. Buscar todas las ofertas asociadas a una Solicitud
+    public List<Oferta> listarPorSolicitud(Integer idSolicitud) {
+        // Aquí usamos el método findBySolicitudIdSolicitud que ya tienes definido y funcionando
+        return ofertaRepository.findBySolicitudIdSolicitud(idSolicitud);
+    }
+
+    // 3. Buscar todas las ofertas enviadas por un Artista específico
+    public List<Oferta> listarPorArtista(Integer idArtista) {
+        // Llama al método de tu repositorio para filtrar por artista
+        return ofertaRepository.findByArtistaIdUsuario(idArtista);
+    }
+    // Buscar absolutamente todas las ofertas en la base de datos
+    public List<Oferta> listarTodas() {
+        return ofertaRepository.findAll();
+    }
 }

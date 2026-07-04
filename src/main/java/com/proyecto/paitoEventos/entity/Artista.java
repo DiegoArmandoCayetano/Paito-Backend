@@ -13,12 +13,12 @@ import java.math.BigDecimal;
 public class Artista {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_usuario")
     private Integer idUsuario;
 
     @OneToOne
-    @MapsId
-    @JoinColumn(name="id_usuario")
+    @JoinColumn(name="id_usuario", nullable = false)
     private Usuario usuario;
 
     @Column(name = "nombre_artistico", nullable=false, length = 150)

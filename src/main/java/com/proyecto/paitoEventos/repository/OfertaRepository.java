@@ -14,6 +14,7 @@ public interface OfertaRepository extends JpaRepository<Oferta, Integer> {
     //  que existan en el sistema cuyo evento o solicitud coincida exactamente 
     // con el número de ID que le indiques por parámetro.
     List<Oferta> findBySolicitudIdSolicitud(Integer idSolicitud);
+    List<Oferta> findByArtistaIdUsuario(Integer idArtista);
 
     List<Oferta> findBySolicitud(Solicitud solicitud);
 

@@ -13,19 +13,14 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            // 1. Desactivamos CSRF para que permita métodos POST, PUT y DELETE sin problemas
+            // 1. Desactivamos por completo la protección CSRF
             .csrf(csrf -> csrf.disable())
             
-            // 2. Configuramos el acceso libre para tus endpoints de desarrollo
+            // 2. Permitimos acceso TOTAL a cualquier URL del proyecto temporalmente para pruebas
             .authorizeHttpRequests(auth -> auth
-                // Le decimos al sistema que todo lo que empiece con /api/ tiene PERMISO TOTAL
-                .requestMatchers("/api/**").permitAll() 
-                // Cualquier otra ruta fuera de /api/ (si existiera) sí requerirá estar autenticado
-                .anyRequest().authenticated()
+                .anyRequest().permitAll() 
             );
             
-            // Nota: Quitamos .httpBasic() porque ya no queremos usar autenticación básica en desarrollo
-
         return http.build();
     }
 }

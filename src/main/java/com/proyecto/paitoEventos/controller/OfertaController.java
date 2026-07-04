@@ -6,7 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import com.proyecto.paitoEventos.entity.Oferta;
 import com.proyecto.paitoEventos.service.OfertaService;
-
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/ofertas")
@@ -45,5 +45,35 @@ public class OfertaController {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
-    
+    // 1. Obtener una oferta específica por su ID
+    @GetMapping("/{idOferta}")
+    public ResponseEntity<?> obtenerOfertaPorId(@PathVariable Integer idOferta) {
+        try {
+            Oferta oferta = ofertaService.obtenerPorId(idOferta);
+            return ResponseEntity.ok(oferta);
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        }
+    }
+
+    // 2. Listar todas las ofertas de una Solicitud específica (Ver la competencia)
+    @GetMapping("/solicitud/{idSolicitud}")
+    public ResponseEntity<List<Oferta>> listarOfertasPorSolicitud(@PathVariable Integer idSolicitud) {
+        List<Oferta> ofertas = ofertaService.listarPorSolicitud(idSolicitud);
+        return ResponseEntity.ok(ofertas);
+    }
+
+    // 3. Listar todas las ofertas que ha enviado un Artista específico
+    @GetMapping("/artista/{idArtista}")
+    public ResponseEntity<List<Oferta>> listarOfertasPorArtista(@PathVariable Integer idArtista) {
+        List<Oferta> ofertas = ofertaService.listarPorArtista(idArtista);
+        return ResponseEntity.ok(ofertas);
+    }
+
+    // Endpoint para obtener la lista completa de ofertas
+    @GetMapping
+    public ResponseEntity<List<Oferta>> listarTodas() {
+        List<Oferta> ofertas = ofertaService.listarTodas();
+        return ResponseEntity.ok(ofertas);
+    }
 }

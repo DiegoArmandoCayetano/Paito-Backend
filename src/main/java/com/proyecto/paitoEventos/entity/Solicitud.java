@@ -15,13 +15,13 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 
 public class Solicitud {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="id_solicitud")
     private Integer idSolicitud;
 
     //Muchas solicitudes pertenecen a un único Cliente
     @ManyToOne
-    @MapsId
-    @JoinColumn(name="id_cliente")
+    @JoinColumn(name="id_cliente", nullable = false) // 2. 👈 Quito @MapsId y deja solo el @JoinColumn limpio
     private Cliente cliente;
 
     @Column(nullable=false, length=150)
