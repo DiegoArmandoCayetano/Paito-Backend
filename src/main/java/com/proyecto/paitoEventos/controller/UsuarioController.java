@@ -35,4 +35,18 @@ public class UsuarioController {
         return new ResponseEntity<>(nuevoUsuario,HttpStatus.CREATED);
     }
 
+        // Expone el endpoint HTTP POST en /api/usuarios/login para recibir correo y password en JSON.
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody Usuario credenciales) {
+        try {
+            // Delega la validación a UsuarioService.
+            Usuario encontrado = usuarioService.login(credenciales.getCorreo(), credenciales.getPassword());
+            // Responde con HTTP 200 OK y los datos del usuario en JSON.
+            return ResponseEntity.ok(encontrado);
+        } catch (RuntimeException e) {
+            // Si falla la autenticación, responde con HTTP 401 Unauthorized y el mensaje de error.
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
+        }
+    }
+
 }
