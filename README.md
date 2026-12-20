@@ -736,6 +736,26 @@ Ejecutar el Proyecto
 * Expansión a nivel nacional.
 * Sistema de recomendaciones basado en preferencias y eventos.
 
+## Permisos y roles en Paíto Eventos
+
+La administración de la plataforma se divide en dos niveles para evitar escalada de privilegios y mantener el control operativo separado de la gestión de cuentas:
+
+| Rol | Perfil | Permisos principales | Restricciones clave |
+| :--- | :--- | :--- | :--- |
+| `SUPER_ADMIN` | Dirección / propietario | Ver y gestionar todos los usuarios; promover o revocar roles (`CLIENTE`, `MUSICO`, `ADMIN`); acceder a configuración sensible o borrado definitivo. | Evitar auto-degradación si es el último `SUPER_ADMIN` y auditar cambios de rol. |
+| `ADMIN` | Moderadores / soporte | Aprobar o rechazar músicos, paquetes y publicaciones; resolver incidencias o reportes de clientes y artistas. | Sin permiso para asignar los roles `ADMIN` ni `SUPER_ADMIN`. |
+
+### Detalle por rol
+
+* **`SUPER_ADMIN` (dirección)**
+  * Ver y gestionar todos los usuarios.
+  * Promover o revocar roles (`CLIENTE`, `MUSICO`, `ADMIN`).
+  * Acceder a configuración sensible o borrado definitivo.
+* **`ADMIN` (moderadores / soporte)**
+  * Aprobar o rechazar músicos, paquetes y publicaciones.
+  * Resolver incidencias o reportes de clientes y artistas.
+  * No puede asignar ni modificar los roles `ADMIN` o `SUPER_ADMIN`.
+
 ---
 
 ## © Paito Eventos
