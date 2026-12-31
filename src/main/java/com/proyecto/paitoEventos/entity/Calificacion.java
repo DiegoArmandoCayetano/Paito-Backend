@@ -17,7 +17,7 @@ public class Calificacion {
     private Integer idCalificacion;
 
     @Column(nullable = false)
-    private Byte puntuacion; // TINYINT en MySQL mapea excelente a Byte en Java
+    private Byte puntuacion; // Validar 1..5 en DTO/servicio o CHECK en BD
 
     @Column(columnDefinition = "TEXT")
     private String comentario;
@@ -25,11 +25,11 @@ public class Calificacion {
     @Column(nullable = false)
     private LocalDate fecha;
 
-    @ManyToOne
-    @JoinColumn(name = "id_cliente", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_cliente", referencedColumnName = "id_usuario", nullable = false)
     private Cliente cliente;
 
-    @ManyToOne
-    @JoinColumn(name = "id_artista", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_artista", referencedColumnName = "id_usuario", nullable = false)
     private Artista artista;
 }
