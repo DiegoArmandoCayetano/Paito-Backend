@@ -1,3 +1,8 @@
+## 🌐 Sitio en vivo
+
+Puedes explorar la aplicación desplegada en: [Paíto Eventos](https://paito-eventos.vercel.app/)
+
+
 # 🎵 Paito
 
 Paito es una plataforma web que conecta clientes que necesitan música para sus eventos con músicos, agrupaciones, orquestas, bandas y DJs disponibles para ser contratados.
